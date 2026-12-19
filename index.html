@@ -45,6 +45,7 @@
   <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
   <symbol id="ic-trending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol>
   <symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+<symbol id="ic-quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
 </svg>
 
 <!-- HEADER -->
@@ -72,6 +73,17 @@
       </div>
       <a class="nav-link nav-page-link" href="directory.html"><svg width="13" height="13"><use href="#ic-clipboard"/></svg><span data-t="navReq">Solicitudes</span></a>
       <a class="nav-link nav-page-link" href="directory.html#offers"><svg width="13" height="13"><use href="#ic-tag"/></svg><span data-t="navOff">Ofertas</span></a>
+      <div class="nav-item">
+        <a class="nav-link nav-page-link" href="https://cotiza.santafetijuana.com/" data-cotiza="home">
+          <svg width="13" height="13"><use href="#ic-quote"/></svg><span data-t="navQuotes">Cotizaciones</span><svg class="nav-chevron"><use href="#ic-chevron-down"/></svg>
+        </a>
+        <div class="mega-menu" style="grid-template-columns:1fr;min-width:320px">
+          <div class="mega-col"><div class="mega-col-label" data-t="quotesMenuLabel">Cotizaciones</div>
+            <a class="mega-link" href="https://cotiza.santafetijuana.com/" data-cotiza="home"><div class="mega-link-icon"><svg width="15" height="15"><use href="#ic-quote"/></svg></div><div><div class="mega-link-title" data-t="quoteMenuTitle">Crea tus cotizaciones</div><div class="mega-link-sub" data-t="quoteMenuSub">Gratis, sin registrarte</div></div></a>
+            <a class="mega-link" href="https://cotiza.santafetijuana.com/register" data-cotiza="register"><div class="mega-link-icon"><svg width="15" height="15"><use href="#ic-plus"/></svg></div><div><div class="mega-link-title" data-t="quoteRegTitle">Regístrate gratis</div><div class="mega-link-sub" data-t="quoteRegSub">Con tu logo y tu marca</div></div></a>
+          </div>
+        </div>
+      </div>
       <a class="nav-link nav-page-link" href="about.html"><svg width="13" height="13"><use href="#ic-users"/></svg><span data-t="navAbout">Nosotros</span></a>
     </nav>
     <div class="header-right">
@@ -308,6 +320,7 @@
                     <a href="directory.html" data-t="navReq">Solicitudes</a>
                     <a href="directory.html" data-t="navOff">Ofertas</a>
                     <a href="about.html" data-t="navAbout">Nosotros</a>
+                    <a href="https://cotiza.santafetijuana.com/" data-cotiza="home" data-t="quoteMenuTitle">Crea tus cotizaciones</a>
                 </div>
             </div>
             <div>

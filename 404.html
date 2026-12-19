@@ -309,6 +309,7 @@
   <symbol id="ic-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
   <symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></symbol>
   <symbol id="ic-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="ic-quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
 </svg>
 
 <!-- HEADER -->
@@ -331,6 +332,10 @@
       <a class="nav-link nav-page-link" href="directory.html">
         <svg width="13" height="13"><use href="#ic-store"/></svg>
         <span>Directorio</span>
+      </a>
+      <a class="nav-link nav-page-link" href="https://cotiza.santafetijuana.com/" data-cotiza="home">
+        <svg width="13" height="13"><use href="#ic-quote"/></svg>
+        <span id="navQuotes404">Cotizaciones</span>
       </a>
       <a class="nav-link nav-page-link" href="about.html">
         <svg width="13" height="13"><use href="#ic-users"/></svg>
@@ -411,6 +416,10 @@
           <svg width="13" height="13"><use href="#ic-users"/></svg>
           <span id="linkAbout">Nosotros</span>
         </a>
+        <a class="e404-link" href="https://cotiza.santafetijuana.com/" data-cotiza="home">
+          <svg width="13" height="13"><use href="#ic-quote"/></svg>
+          <span id="linkQuotes">Crea tus cotizaciones</span>
+        </a>
         <a class="e404-link" href="directory.html">
           <svg width="13" height="13"><use href="#ic-map"/></svg>
           <span id="linkArea">Santa Fe TJ</span>
@@ -455,6 +464,9 @@
           </a>
         </div>
     <div style="margin-top:12px">
+    <a href="https://cotiza.santafetijuana.com/" data-cotiza="home" id="footQuotes">Crea tus cotizaciones</a> · <a href="directory.html" id="footDir">Directorio</a>
+    </div>
+    <div style="margin-top:8px">
     © 2025 <a href="index.html">santafetijuana.com</a> · Directorio Comunitario · Diseñado por YATELASA
     </div>
   </footer>
@@ -479,6 +491,9 @@ const PAGE_STRINGS = {
     linkReq:      'Solicitudes',
     linkAbout:    'Nosotros',
     linkArea:     'Santa Fe TJ',
+    navQuotes:    'Cotizaciones',
+    linkQuotes:   'Crea tus cotizaciones',
+    footDir:      'Directorio',
     redirectLabel:'Redirigiendo al inicio en',
     secsLabel:    'seg',
     langDoc:      'es',
@@ -496,6 +511,9 @@ const PAGE_STRINGS = {
     linkReq:      'Requests',
     linkAbout:    'About Us',
     linkArea:     'Santa Fe TJ',
+    navQuotes:    'Quotations',
+    linkQuotes:   'Create your quotations',
+    footDir:      'Directory',
     redirectLabel:'Redirecting to home in',
     secsLabel:    'sec',
     langDoc:      'en',
@@ -519,6 +537,10 @@ function applyPageStrings(lang) {
   document.getElementById('linkArea').textContent     = s.linkArea;
   document.getElementById('redirectLabel').textContent= s.redirectLabel;
   document.getElementById('secsLabel').textContent    = s.secsLabel;
+  document.getElementById('navQuotes404').textContent = s.navQuotes;
+  document.getElementById('linkQuotes').textContent   = s.linkQuotes;
+  document.getElementById('footQuotes').textContent   = s.linkQuotes;
+  document.getElementById('footDir').textContent      = s.footDir;
 }
 
 /* Override setLang so the page strings update too */
@@ -530,6 +552,7 @@ function setLang(lang) {
   if (en) en.classList.toggle('active', lang === 'en');
   if (es) es.classList.toggle('active', lang === 'es');
   applyPageStrings(lang);
+  syncCotizaLinks();
 }
 
 /* ── Auto-redirect countdown ── */
@@ -560,7 +583,8 @@ document.addEventListener('scroll', cancelRedirect, { once: true, passive: true 
 /* ── Boot ── */
 window.addEventListener('load', () => {
   applyBranding();
-  setLang('es');
+  const q = new URLSearchParams(window.location.search).get('lang');
+  setLang(q === 'en' ? 'en' : 'es');
 });
 </script>
 </body>

@@ -12,6 +12,8 @@ SFT.SITE_URL   = 'https://santafetijuana.com';
 SFT.FAVICON_URL = 'https://static.wixstatic.com/shapes/49ea47_c66ce2c314d141f6b444d9c1616d1524.svg';
 SFT.LOGO_URL    = 'https://static.wixstatic.com/media/49ea47_e8709539ce4a48caaa44d7629e3679c4~mv2.png';
 SFT.PAGE_SIZE  = 12;
+/* Quotation system (separate site on a subdomain) */
+SFT.COTIZA_URL = 'https://cotiza.santafetijuana.com/';
 
 /* ════ API ════ */
 const IS_GAS = (typeof google !== 'undefined' && google.script && google.script.run);
@@ -142,6 +144,8 @@ const STRINGS = {
     dtYourBiz:'Your Business Here', dtYourBizCat:'$29.99/mo · Click to feature',
     errLoadBiz:'Could not load businesses.', retryBtn:'Try again',
     dtBusiness:'Business', featuredBadge:'Featured',
+    navQuotes:'Quotations', quotesMenuLabel:'Quotations', quoteMenuTitle:'Create your quotations', quoteMenuSub:'Free, no sign-up needed',
+    quoteRegTitle:'Register free', quoteRegSub:'With your logo and brand',
     aboutHero:'About Santa Fe Tijuana', aboutSub:'The story behind the community',
     featuredTitle:'Supported by the community', featuredSub:'Businesses that invest in visibility to better serve Santa Fe Tijuana.',
     featuredUpsell:'Want to appear here? Feature your business for just', featuredUpsellBtn:'Feature my business',
@@ -247,6 +251,8 @@ const STRINGS = {
     dtYourBiz:'Tu Negocio Aquí', dtYourBizCat:'$29.99/mes · Clic para destacar',
     errLoadBiz:'No se pudieron cargar los negocios.', retryBtn:'Reintentar',
     dtBusiness:'Negocio', featuredBadge:'Destacado',
+    navQuotes:'Cotizaciones', quotesMenuLabel:'Cotizaciones', quoteMenuTitle:'Crea tus cotizaciones', quoteMenuSub:'Gratis, sin registrarte',
+    quoteRegTitle:'Regístrate gratis', quoteRegSub:'Con tu logo y tu marca',
     aboutHero:'Acerca de Santa Fe Tijuana', aboutSub:'La historia detrás de la comunidad',
     featuredTitle:'Apoyados por la comunidad', featuredSub:'Los negocios que invierten en visibilidad para servir mejor a Santa Fe Tijuana.',
     featuredUpsell:'¿Quieres aparecer aquí? Destaca tu negocio por solo', featuredUpsellBtn:'Destacar mi negocio',
@@ -281,7 +287,24 @@ const STRINGS = {
 
 function T(k) { return (STRINGS[LANG] || STRINGS.es)[k] || k; }
 
+/* Links to the quotation system carry the current language (?lang=es|en) so the visitor
+   lands there in the same language. Any <a data-cotiza="home|register"> is updated. */
+function syncCotizaLinks() {
+  document.querySelectorAll('a[data-cotiza]').forEach(a => {
+    const path = a.dataset.cotiza === 'home' ? '' : a.dataset.cotiza;
+    a.href = SFT.COTIZA_URL + path + '?lang=' + LANG;
+  });
+}
+
+/* The first setLang() call on a page honours ?lang=en|es in the address
+   (used when a visitor arrives from the quotation system). */
+let _langBoot = true;
 function setLang(lang) {
+  if (_langBoot) {
+    _langBoot = false;
+    const q = new URLSearchParams(window.location.search).get('lang');
+    if (q === 'en' || q === 'es') lang = q;
+  }
   LANG = lang;
   const root = document.getElementById('htmlRoot');
   if (root) root.lang = lang;
@@ -292,6 +315,7 @@ function setLang(lang) {
     const v = T(el.dataset.t);
     if (v.includes('<')) el.innerHTML = v; else el.textContent = v;
   });
+  syncCotizaLinks();
   if (typeof onLangChange === 'function') onLangChange();
 }
 
